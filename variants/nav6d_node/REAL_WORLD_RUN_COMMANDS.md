@@ -1,7 +1,9 @@
 # Real-world run commands (Octomap + Vicon + nav6d + MAVROS + ArduPilot)
 
+> Historical experimental runbook. This variant is excluded from the default build because its existing optimizer has a Python indentation error. Use an independent workspace with only this version of `nav6d_sim` once the defect is fixed and the simulation workflow is validated. These original commands are retained for reference; no real-world flight validation has been performed during this reorganization.
+
 This runbook starts all required parts for indoor testing.
-It includes the full flying pipeline from loading your Octomap snapshot (`shit1.bt`)
+It includes the full flying pipeline from loading your Octomap snapshot (`indoor_snapshot.bt`)
 to streaming setpoints through MAVROS.
 
 ## 0) Build and source workspace
@@ -13,14 +15,14 @@ source install/setup.bash
 ```
 
 ## 1) Start Octomap server with your site snapshot (Terminal A)
-`shit1.bt` is the map snapshot of your real flying environment.
+`indoor_snapshot.bt` is the map snapshot of your real flying environment.
 
 ```bash
 source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
 
 ros2 run octomap_server octomap_server_node --ros-args \
-  -p octomap_path:=/workspace/3D-Kiinodynamics-A-simulation-approach/shit1.bt
+  -p octomap_path:=/workspace/3D-Kiinodynamics-A-simulation-approach/maps/indoor_snapshot.bt
 ```
 
 If your file is in another location, replace the `octomap_path`.
@@ -95,7 +97,7 @@ ros2 run nav6d_sim ardupilot_mavros_setpoint_bridge --ros-args \
 ## 7) End-to-end flying pipeline (what makes the drone fly)
 1. Push mission waypoints via MAVROS/MAVProxy so mission_manager receives `/mavros/mission/waypoints`.
 2. Verify mission_manager is publishing `/nav6d/goal`.
-3. nav6d planner computes path from current pose + Octomap (`shit1.bt` loaded in Terminal A).
+3. nav6d planner computes path from current pose + Octomap (`indoor_snapshot.bt` loaded in Terminal A).
 4. `nav_6d_optimize_traj` turns that path into `/trajectory/reference` and `/trajectory/state`.
 5. Start setpoint stream first (Terminal E already running).
 6. Arm and switch to external setpoint-accepting flight mode (GUIDED/OFFBOARD depending on FCU config).

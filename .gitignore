@@ -1,0 +1,15 @@
+# ROS 2 / colcon build products
+build/
+install/
+log/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
