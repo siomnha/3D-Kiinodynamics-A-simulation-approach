@@ -1,8 +1,8 @@
 # 3D Kinodynamic A* for UAVs
 
-A ROS 2 simulation framework for waypoint-driven UAV navigation in 3D OctoMap environments. It integrates kinodynamic A* path planning, trajectory generation and RViz visualization, with supporting Gazebo, ArduPilot and Vicon integration experiments.
+A ROS 2 simulation framework developed in group design project at Cranfield University used for CraneAero guidance and navigation system. The work involve waypoint-driven UAV navigation in 3D octoMap environments. It integrates 3D kinodynamic A* path planning, trajectory generation and RViz visualization, with supporting Gazebo, ArduPilot and Vicon integration in the lab.
 
-The planner builds on [nav6d](https://github.com/ItsNotSoftware/nav6d). The upstream package and its [license](nav6d/LICENSE) are retained.
+The A* planner builds on [nav6d](https://github.com/ItsNotSoftware/nav6d). The upstream package and its [license](nav6d/LICENSE) are retained.
 
 ![3D planning and trajectory visualization in RViz](https://github.com/user-attachments/assets/8e807ef0-258c-40f2-87c9-3f51d3a1ccd5)
 
