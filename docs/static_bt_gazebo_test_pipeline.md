@@ -43,7 +43,7 @@ For static map test, planner map source is `.bt` file via `octomap_server`.
 ```bash
 cd ~/ros2_ws
 source /opt/ros/humble/setup.bash
-colcon build --symlink-install
+colcon build --packages-select nav6d nav6d_sim --symlink-install
 source install/setup.bash
 ```
 
@@ -55,7 +55,7 @@ If you already have a valid `.bt`, skip to section 5.
 
 Terminal A:
 ```bash
-cd ~/ros2_ws/src/nav6d_sim/pathgazeobo-main
+cd ~/ros2_ws/src/3D-Kiinodynamics-A-simulation-approach/pathgazeobo-main
 source /opt/ros/humble/setup.bash
 bash scripts/run_iris_octomap_pipeline.sh
 ```

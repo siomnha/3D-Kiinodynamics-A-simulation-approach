@@ -48,7 +48,7 @@ When upstream access is available, compare and backfill:
 
 ## Parameter tuning map for nav6d A* + pruning + optimize_traj
 
-All these are tuned in `nav6d_sim/nav_6d_optimize_traj.py` as ROS parameters:
+All these are tuned in `nav6d_sim/nav6d_sim/nav_6d_optimize_traj.py` as ROS parameters:
 
 - `v_ref`, `a_ref`: nominal segment-time model.
 - `max_velocity`, `max_acceleration`: safety caps for effective speed/accel assumptions.
@@ -66,7 +66,7 @@ Suggested baseline for RViz then real follower integration:
 
 
 ## nav_6d integrated optimize_traj development entry
-For current development focus, use `nav6d_sim/nav_6d_optimize_traj.py` as the single integration point.
+For current development focus, use `nav6d_sim/nav6d_sim/nav_6d_optimize_traj.py` as the single integration point.
 
 Where to tune design parameters (all ROS params on this node):
 - `v_ref`, `a_ref`: nominal time-allocation model.
@@ -110,7 +110,7 @@ Recommended guarantee strategy for future upgrade:
      - `safety_margin` (or equivalent name in your nav6d version)
 
 2. **Post-processed trajectory margin check hook (this repo)**
-   - File: `nav6d_sim/nav_6d_optimize_traj.py`
+   - File: `nav6d_sim/nav6d_sim/nav_6d_optimize_traj.py`
    - Hook point: inside `path_callback`, right after `samples = self.optimize_traj(points, segment_times, self.sample_dt)` and before publishing `/trajectory/reference`.
    - Use inflated map/distance field to compute min clearance on sampled points; reject or fallback if margin is violated.
 

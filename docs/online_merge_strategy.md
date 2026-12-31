@@ -16,10 +16,10 @@ Recommended layout:
 
 ```text
 ~/ros2_ws/src/
-├── nav6d/                                # 3D A* planner package
-├── nav6d_sim/                            # this repository root
-│   ├── nav6d_sim/                        # Python nodes
-│   └── pathgazeobo-main/                 # Gazebo/ArduPilot/octomap scripts & models
+├── 3D-Kiinodynamics-A-simulation-approach/
+│   ├── nav6d/                           # 3D A* planner package
+│   ├── nav6d_sim/                       # ROS 2 Python package
+│   └── pathgazeobo-main/                # Gazebo / ArduPilot / OctoMap
 ├── waypoint_rviz2_plugin/                # optional RViz waypoint tool
 └── (optional) iris_description/
 ```

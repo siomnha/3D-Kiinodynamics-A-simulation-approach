@@ -1,3 +1,6 @@
+# Vicon and MAVROS integration variant
+
+> Preserved alternative implementation. See [variant status](../README.md) before building or running it.
 
 ## Real-world Vicon + MAVROS mission flow
 
@@ -24,7 +27,7 @@ Before flight, set:
 > The optimizer now resumes from the nearest point on a newly generated trajectory
 > (instead of restarting from index 0), which reduces visible backward jumps.
 
-See `nav6d_node/REAL_WORLD_RUN_COMMANDS.md` for complete commands, including
+See [the real-world run commands](REAL_WORLD_RUN_COMMANDS.md) for complete commands, including
 `ardupilot_mavros_setpoint_bridge` in `mode=state` and `mode=path`.
 That runbook also includes the full real-flight pipeline from loading Octomap
-snapshot `shit1.bt` to MAVROS setpoint flight.
+snapshot `maps/indoor_snapshot.bt` to MAVROS setpoint flight.
